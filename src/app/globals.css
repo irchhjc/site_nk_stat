@@ -1,26 +1,201 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-dark: var(--navy-dark);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* NK STAT CONSULTING brand palette */
+  --navy: #082c6c;
+  --navy-light: #1a4499;
+  --navy-dark: #051b45;
+  --gold: #c89a2b;
+  --gold-light: #e0bb52;
+  --gold-dark: #9c7717;
+
+  --background: #ffffff;
+  --foreground: #0b1220;
+  --card: #ffffff;
+  --card-foreground: #0b1220;
+  --popover: #ffffff;
+  --popover-foreground: #0b1220;
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
+  --secondary: #f3f5fa;
+  --secondary-foreground: var(--navy);
+  --muted: #f1f3f8;
+  --muted-foreground: #5b6472;
+  --accent: var(--gold);
+  --accent-foreground: #1f1400;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e5e8f0;
+  --input: #e5e8f0;
+  --ring: var(--gold);
+  --chart-1: var(--navy);
+  --chart-2: var(--gold);
+  --chart-3: oklch(0.6 0.1 250);
+  --chart-4: oklch(0.75 0.12 80);
+  --chart-5: oklch(0.5 0.05 250);
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1220;
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f5fa;
+  --sidebar-accent-foreground: var(--navy);
+  --sidebar-border: #e5e8f0;
+  --sidebar-ring: var(--gold);
+}
+
+.dark {
+  --navy: #1a4499;
+  --navy-light: #2c5cc4;
+  --navy-dark: #030c22;
+  --gold: #d4ab3f;
+  --gold-light: #e6c56a;
+  --gold-dark: #a9821f;
+
+  --background: #05070d;
+  --foreground: #f2f4f9;
+  --card: #0b1226;
+  --card-foreground: #f2f4f9;
+  --popover: #0b1226;
+  --popover-foreground: #f2f4f9;
+  --primary: var(--gold);
+  --primary-foreground: #1a1200;
+  --secondary: #101a36;
+  --secondary-foreground: #f2f4f9;
+  --muted: #101a36;
+  --muted-foreground: #93a0bd;
+  --accent: var(--gold);
+  --accent-foreground: #1a1200;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--navy-light);
+  --chart-3: oklch(0.7 0.1 250);
+  --chart-4: oklch(0.8 0.12 80);
+  --chart-5: oklch(0.6 0.05 250);
+  --sidebar: #0b1226;
+  --sidebar-foreground: #f2f4f9;
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: #1a1200;
+  --sidebar-accent: #101a36;
+  --sidebar-accent-foreground: #f2f4f9;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-light via-gold to-gold-dark;
+  }
+  .text-gradient-navy {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-navy-light via-navy to-navy-dark;
+  }
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 45%, var(--navy-light) 75%, var(--gold) 130%);
+  }
+  .bg-gradient-brand-soft {
+    background: linear-gradient(180deg, var(--background) 0%, color-mix(in oklch, var(--navy) 6%, var(--background)) 100%);
+  }
+  .glass {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/[0.12];
+  }
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 dark:bg-white/[0.06] dark:border-white/[0.12];
+  }
+  .glow-gold {
+    box-shadow: 0 0 60px -12px color-mix(in oklch, var(--gold) 55%, transparent);
+  }
+  .glow-navy {
+    box-shadow: 0 0 60px -12px color-mix(in oklch, var(--navy) 55%, transparent);
+  }
+  .grid-pattern {
+    background-image:
+      linear-gradient(color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .section {
+    @apply px-6 md:px-10 lg:px-16 py-20 md:py-28;
+  }
+  .section-inner {
+    @apply mx-auto max-w-7xl;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }

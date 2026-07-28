@@ -1,0 +1,18 @@
+export const techStack = [
+  "Python",
+  "R",
+  "SQL",
+  "Power BI",
+  "Tableau",
+  "KoboToolbox",
+  "TensorFlow",
+  "scikit-learn",
+  "PyTorch",
+  "Excel",
+  "Google Cloud",
+  "Azure",
+  "Docker",
+  "Git",
+  "Streamlit",
+  "LangChain",
+] as const;

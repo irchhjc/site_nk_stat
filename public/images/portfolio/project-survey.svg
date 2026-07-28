@@ -1,0 +1,22 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#051b45"/>
+      <stop offset="55%" stop-color="#082C6C"/>
+      <stop offset="100%" stop-color="#1a4499"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0bb52"/>
+      <stop offset="100%" stop-color="#9c7717"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <circle cx="680" cy="60" r="180" fill="url(#gold)" opacity="0.12"/>
+  <circle cx="90" cy="460" r="140" fill="url(#gold)" opacity="0.10"/>
+  <text x="400" y="260" font-family="Manrope, Arial, sans-serif" font-size="120" font-weight="800" fill="url(#gold)" text-anchor="middle" opacity="0.9">SV</text>
+  <text x="400" y="320" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">Enquêtes & Statistiques</text>
+</svg>
